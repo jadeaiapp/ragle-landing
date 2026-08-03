@@ -1,0 +1,220 @@
+---
+import { applications } from '../content/business'
+import AppIcon from './AppIcon.astro'
+---
+
+<section class="section apps" id="uygulamalar">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">02</span>&nbsp;— Uygulamalar</p>
+      <h2>Google’da doğrulanan uygulamalar</h2>
+      <p>
+        Aşağıdaki uygulamaların tamamı Ragle’ın Google İşletme Profili’ndeki müşteri yorumlarında
+        birebir geçiyor. Doğrulayamadığımız hizmetler bu sayfada listelenmez.
+      </p>
+    </div>
+
+    <ul class="apps__grid">
+      {
+        applications.map((a, i) => (
+          <li class="app reveal" data-app-card={a.id} style={`--i:${i}`}>
+            <div class="app__top">
+              <AppIcon name={a.icon} />
+              <span class="app__idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+
+            <h3 class="app__title">{a.title}</h3>
+            <p class="app__out">{a.outcome}</p>
+
+            <p class="app__area">
+              <span class="app__areaK">Bölge</span>
+              <span>{a.area}</span>
+            </p>
+
+            <details class="app__src">
+              <summary>Google’daki kanıt</summary>
+              <p>{a.evidence}</p>
+            </details>
+
+            <button
+              class="btn btn--ghost app__cta"
+              type="button"
+              data-app-ask={a.formValue}
+              data-app-areas={a.suggestedAreas.join(',')}
+            >
+              <span>Bu uygulama için fiyat sor</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="apps__foot concept-note">
+      Fiyat listesi yayınlanmaz. Fiyat ve süre; araca, uygulanacak bölgeye ve seçilen ürüne göre
+      Ragle tarafından belirlenir.
+    </p>
+  </div>
+</section>
+
+<script>
+  import { pushToForm } from '../scripts/form-bridge'
+
+  document.querySelectorAll<HTMLButtonElement>('[data-app-ask]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const service = btn.dataset.appAsk ?? ''
+      const areas = (btn.dataset.appAreas ?? '').split(',').filter(Boolean)
+      pushToForm({ service, areas, message: `${service} fiyat talebi formuna aktarıldı.` })
+    })
+  })
+</script>
+
+<style>
+  .apps {
+    background: linear-gradient(180deg, var(--ice) 0%, var(--ice-2) 100%);
+  }
+
+  .apps__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+    gap: 0.85rem;
+  }
+
+  .app {
+    display: grid;
+    align-content: start;
+    gap: 0.62rem;
+    padding: clamp(1.05rem, 0.8rem + 0.9vw, 1.5rem);
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-3);
+    box-shadow: var(--sh-1);
+    transition:
+      border-color var(--t) var(--ease),
+      box-shadow var(--t) var(--ease),
+      transform var(--t) var(--ease);
+    transition-delay: calc(var(--i) * 20ms);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* film kenarı vurgusu */
+  .app::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 3px;
+    background: var(--signal);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--t) var(--ease);
+  }
+
+  .app:hover {
+    border-color: var(--line);
+    box-shadow: var(--sh-2);
+    transform: translateY(-3px);
+  }
+
+  .app:hover::before,
+  .app:focus-within::before {
+    transform: scaleY(1);
+  }
+
+  .app.is-suggested {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px var(--cobalt-ghost), var(--sh-2);
+  }
+
+  .app.is-suggested::before {
+    transform: scaleY(1);
+    background: var(--cobalt);
+  }
+
+  .app__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .app__idx {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+
+  .app__title {
+    font-size: 1.135rem;
+    letter-spacing: -0.018em;
+  }
+
+  .app__out {
+    font-size: 0.905rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .app__area {
+    display: grid;
+    gap: 0.16rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.845rem;
+    color: var(--ink-2);
+  }
+
+  .app__areaK {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .app__src summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.655rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 0.4rem 0;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+  }
+
+  .app__src summary:hover {
+    color: var(--cobalt-deep);
+  }
+
+  .app__src p {
+    font-size: 0.795rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+    padding: 0.55rem 0.7rem;
+    background: var(--ice-2);
+    border-left: 2px solid var(--line);
+    border-radius: 0 var(--r-1) var(--r-1) 0;
+  }
+
+  .app__cta {
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    text-align: left;
+  }
+
+  .app:hover .app__cta {
+    border-color: var(--ink);
+  }
+
+  .apps__foot {
+    margin-top: var(--gap-5);
+    max-width: 62ch;
+  }
+</style>

@@ -1,0 +1,127 @@
+/* ==================================================================
+   RAGLE — TASARIM JETONLARI
+   Görsel yön: buz beyazı taş zemin · derin lacivert mürekkep ·
+   kobalt teknik vurgu · kontrollü vermilyon sinyal ·
+   ince hassas çizgiler · şeffaf film katmanları · keskin temiz köşeler
+   ================================================================== */
+
+:root {
+  /* --- Yüzeyler --- */
+  --ice: #eaeff5;
+  --ice-2: #f4f7fa;
+  --paper: #ffffff;
+  --stone: #dde4ec;
+  --slab: #08141f;
+
+  /* --- Çizgiler --- */
+  --line: #c5d0dc;
+  --line-soft: #e2e8ef;
+  --line-hair: rgba(8, 20, 31, 0.09);
+
+  /* --- Mürekkep --- */
+  --ink: #08141f;
+  --ink-2: #2b3f54;
+  --ink-3: #566d84;
+  /* Yalnızca ≥24px dekoratif metin için — büyük metin 3:1 eşiğini geçer */
+  --ink-4: #7d8fa1;
+  --ink-on-dark: #eef3f8;
+  --ink-on-dark-2: #a9bccd;
+
+  /* --- Kobalt (birincil teknik renk) --- */
+  --cobalt: #1739d6;
+  --cobalt-2: #3a5bf5;
+  --cobalt-deep: #0c2094;
+  --cobalt-ghost: #ecf0fe;
+  --cobalt-line: #b9c6fb;
+
+  /* --- Vermilyon (kontrollü sinyal) --- */
+  --signal: #e23a11;
+  --signal-ink: #ad2807;
+  --signal-ghost: #fdece6;
+  --signal-line: #f6bda9;
+  /* Koyu zeminde AA kontrastı sağlayan vermilyon */
+  --signal-on-dark: #ff7048;
+
+  /* --- Durum --- */
+  --ok: #0f7a4a;
+  --ok-ghost: #e6f5ee;
+  --warn-ink: #8a5a00;
+
+  /* --- Tipografi --- */
+  --font-display: 'Archivo', 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-display: clamp(2.35rem, 1.35rem + 4.2vw, 4.15rem);
+  --fs-h2: clamp(1.72rem, 1.1rem + 2.3vw, 2.75rem);
+  --fs-h3: clamp(1.2rem, 0.98rem + 0.9vw, 1.6rem);
+  --fs-lead: clamp(1.02rem, 0.94rem + 0.42vw, 1.24rem);
+  --fs-body: clamp(0.985rem, 0.95rem + 0.16vw, 1.06rem);
+  --fs-sm: 0.905rem;
+  --fs-xs: 0.795rem;
+  --fs-mono: 0.735rem;
+
+  --lh-tight: 0.94;
+  --lh-snug: 1.14;
+  --lh-body: 1.62;
+
+  /* --- Ritim --- */
+  --gap-1: 0.25rem;
+  --gap-2: 0.5rem;
+  --gap-3: 0.75rem;
+  --gap-4: 1rem;
+  --gap-5: 1.5rem;
+  --gap-6: 2rem;
+  --gap-7: 3rem;
+  --gap-8: 4.5rem;
+  --section-y: clamp(3.6rem, 2rem + 6vw, 7rem);
+  --shell: 1280px;
+  --pad-x: clamp(1.05rem, 0.5rem + 2.6vw, 3.25rem);
+
+  /* --- Köşeler: keskin fakat temiz --- */
+  --r-0: 0px;
+  --r-1: 3px;
+  --r-2: 6px;
+  --r-3: 10px;
+  --r-pill: 999px;
+
+  /* --- Gölge / vernik --- */
+  --sh-1: 0 1px 2px rgba(8, 20, 31, 0.05);
+  --sh-2: 0 2px 4px rgba(8, 20, 31, 0.05), 0 8px 22px -12px rgba(8, 20, 31, 0.18);
+  --sh-3: 0 4px 10px rgba(8, 20, 31, 0.06), 0 26px 54px -28px rgba(8, 20, 31, 0.3);
+  --sh-focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--cobalt);
+
+  /* --- Hareket --- */
+  --ease: cubic-bezier(0.22, 0.68, 0.28, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 140ms;
+  --t: 260ms;
+  --t-slow: 620ms;
+
+  /* --- Teknik grid --- */
+  --grid-unit: 34px;
+
+  /* --- Sabit çubuk yüksekliği (mobil CTA) --- */
+  --sticky-h: 0px;
+}
+
+/* Teknik grid dokusu — ince hassas çizgiler */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, var(--line-hair) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-hair) 1px, transparent 1px);
+  background-size: var(--grid-unit) var(--grid-unit);
+}
+
+.tech-grid--fade {
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(120% 100% at 50% 0%, #000 20%, transparent 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0.01ms;
+    --t: 0.01ms;
+    --t-slow: 0.01ms;
+  }
+}

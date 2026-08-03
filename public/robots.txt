@@ -1,0 +1,15 @@
+# Ragle — BAĞIMSIZ KONSEPT ÇALIŞMA
+# Bu sayfa Ragle Oto Cam Filmi ve Araç Kaplama uygulama merkezi'nin
+# resmî web sitesi DEĞİLDİR. İşletme adına yayınlanmamıştır.
+#
+# Demo sürümü arama motorlarına tamamen kapalıdır.
+# (Ayrıca her sayfada: noindex, nofollow, noarchive, nosnippet, noimageindex)
+
+User-agent: *
+Disallow: /
+
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /

@@ -1,0 +1,57 @@
+---
+import { demo } from '../content/business'
+---
+
+<div class="ribbon" role="note">
+  <div class="ribbon__in">
+    <span class="ribbon__mark" aria-hidden="true">KONSEPT</span>
+    <p class="ribbon__text">{demo.ribbon}</p>
+  </div>
+</div>
+
+<style>
+  /* Kapatılamaz konsept şeridi — sayfanın en üstünde, mobilde tam okunur. */
+  .ribbon {
+    background: var(--slab);
+    color: var(--ink-on-dark);
+    border-bottom: 2px solid var(--signal);
+  }
+
+  .ribbon__in {
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding: 0.55rem var(--pad-x);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .ribbon__mark {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: #000;
+    background: var(--signal);
+    padding: 0.16rem 0.42rem;
+    border-radius: 2px;
+  }
+
+  .ribbon__text {
+    font-size: 0.815rem;
+    line-height: 1.45;
+    letter-spacing: -0.002em;
+    color: #dfe9f2;
+  }
+
+  @media (max-width: 420px) {
+    .ribbon__in {
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .ribbon__text {
+      font-size: 0.775rem;
+    }
+  }
+</style>

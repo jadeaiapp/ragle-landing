@@ -1,0 +1,26 @@
+{
+  "name": "ragle-landing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ragle Oto Cam Filmi ve Araç Kaplama uygulama merkezi için bağımsız konsept landing page (resmî site değildir)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview --port 4331",
+    "test:content": "node tests/content.test.mjs",
+    "test:e2e": "node tests/e2e.test.mjs",
+    "test:a11y": "node tests/a11y.test.mjs",
+    "test": "node tests/run-all.mjs",
+    "shots": "node tests/screenshots.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "verify": "npm run build && npm run test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.16.4",
+    "playwright": "^1.62.1",
+    "typescript": "^5.9.3"
+  }
+}

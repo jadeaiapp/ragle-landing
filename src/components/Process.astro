@@ -1,0 +1,95 @@
+---
+import { process } from '../content/business'
+---
+
+<section class="section section--tight proc" id="surec">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">06</span>&nbsp;— Süreç</p>
+      <h2>Talepten randevuya dört adım</h2>
+      <p>
+        Ragle’ın atölye içi çalışma akışını bilmediğimiz için burada yalnızca talep sürecini
+        anlatıyoruz. Uygulama süresi ve yöntemi Ragle tarafından belirlenir.
+      </p>
+    </div>
+
+    <ol class="proc__list">
+      {
+        process.map((p, i) => (
+          <li class="step reveal" style={`--i:${i}`}>
+            <span class="step__n" aria-hidden="true">{p.step}</span>
+            <div class="step__body">
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc {
+    background: var(--paper);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .proc__list {
+    display: grid;
+    gap: 0;
+    counter-reset: step;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    padding: 1.15rem 1.15rem 1.4rem;
+    border-top: 2px solid var(--line-soft);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-start: 0;
+    inline-size: 34%;
+    block-size: 2px;
+    background: var(--signal);
+  }
+
+  .step__n {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink-4);
+  }
+
+  .step__body {
+    display: grid;
+    gap: 0.32rem;
+  }
+
+  .step h3 {
+    font-size: 1.03rem;
+    letter-spacing: -0.015em;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 560px) {
+    .step {
+      padding-inline: 0;
+    }
+  }
+</style>

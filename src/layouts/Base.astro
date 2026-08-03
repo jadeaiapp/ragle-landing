@@ -1,0 +1,57 @@
+---
+import { siteMeta } from '../content/business'
+import { withBase } from '../lib/url'
+import '../fonts/fonts.css'
+import '../styles/tokens.css'
+import '../styles/base.css'
+
+import archivo from '../fonts/archivo-x800.woff2'
+import onestLatin from '../fonts/onest-400-latin.woff2'
+import onestExt from '../fonts/onest-400-latin-ext.woff2'
+---
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- DEMO MODU: bu sayfa Ragle'ın resmî sitesi değildir, aranabilir olmamalıdır -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="bingbot" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>{siteMeta.title}</title>
+    <meta name="description" content={siteMeta.description} />
+    <meta name="author" content="Bağımsız konsept çalışma" />
+    <meta name="theme-color" content="#08141f" />
+    <meta name="color-scheme" content="light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={siteMeta.ogTitle} />
+    <meta property="og:description" content={siteMeta.ogDescription} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={siteMeta.ogTitle} />
+    <meta name="twitter:description" content={siteMeta.ogDescription} />
+
+    <!--
+      BİLEREK EKLENMEDİ: LocalBusiness / AutoRepair JSON-LD yapısal verisi.
+      Demo, işletme adına yapısal veri yayınlamaz. Resmî yayın modunda eklenecektir.
+    -->
+
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={onestLatin} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={onestExt} crossorigin="anonymous" />
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js')
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe atla</a>
+    <slot />
+  </body>
+</html>

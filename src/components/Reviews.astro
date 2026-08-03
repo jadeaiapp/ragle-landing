@@ -1,0 +1,304 @@
+---
+import { reviews, google, demo } from '../content/business'
+---
+
+<section class="section rev" id="yorumlar">
+  <div class="shell">
+    <div class="rev__head">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--index"><span class="eyebrow__num">04</span>&nbsp;— Google yorumları</p>
+        <h2>Ne yazılmış?</h2>
+        <p>
+          Aşağıdaki yorumların tamamı doğrudan Ragle’ın Google İşletme Profili’nden alınmıştır.
+          Metinler birebirdir; kesintiler <span class="rev__ell">…</span> ile gösterilir, soyadları baş harfe indirilmiştir.
+        </p>
+      </div>
+
+      <aside class="rev__score" aria-label="Google puanı özeti">
+        <div class="rev__scoreTop">
+          <strong class="rev__num">{google.ratingLabel.value}</strong>
+          <span class="rev__stars" aria-hidden="true">
+            {Array.from({ length: 5 }).map(() => (
+              <svg viewBox="0 0 20 20" width="16" height="16"><path d="m10 1.6 2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9L6 11.7l-4.4-4 5.9-.7Z" fill="currentColor" /></svg>
+            ))}
+          </span>
+        </div>
+        <p class="rev__count">
+          <span class="sr-only">Google puanı 5 üzerinden {google.ratingLabel.value}, </span>
+          {google.reviewCount.value} Google değerlendirmesi
+        </p>
+        <a class="rev__link" href={google.reviewsUrl.value} target="_blank" rel="noopener noreferrer">
+          Tüm değerlendirmeleri Google’da inceleyin
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+            <path d="M6 3h7v7M13 3 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="sr-only">(yeni sekmede açılır)</span>
+        </a>
+        <p class="rev__stamp">{demo.dataStamp}</p>
+      </aside>
+    </div>
+
+    <ul class="rev__rail" data-rev-rail>
+      {
+        reviews.map((r) => (
+          <li class="rc reveal">
+            <div class="rc__top">
+              <span class="rc__stars" aria-label={`5 üzerinden ${r.stars} yıldız`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg viewBox="0 0 20 20" width="14" height="14" class={i < r.stars ? 'on' : 'off'} aria-hidden="true"><path d="m10 1.6 2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9L6 11.7l-4.4-4 5.9-.7Z" fill="currentColor" /></svg>
+                ))}
+              </span>
+              <span class="rc__topic">{r.topic}</span>
+            </div>
+
+            <blockquote class="rc__q">{r.excerpt}</blockquote>
+
+            {r.ownerReply && (
+              <div class="rc__reply">
+                <p class="rc__replyK">İşletme sahibinin yanıtı · {r.ownerReply.when}</p>
+                <p class="rc__replyT">{r.ownerReply.text}</p>
+              </div>
+            )}
+
+            <div class="rc__foot">
+              <span class="rc__who">{r.author}</span>
+              <span class="rc__meta">
+                <span class="rc__g" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 10.2v3.9h5.5a4.7 4.7 0 0 1-2 3.1l3.2 2.5c1.9-1.7 3-4.3 3-7.3 0-.7-.1-1.4-.2-2Z"/><path fill="currentColor" d="M6.6 14.3 5.9 15l-2.6 2A9.9 9.9 0 0 0 12 22c2.7 0 5-.9 6.7-2.4l-3.2-2.5c-.9.6-2 .9-3.5.9-2.6 0-4.9-1.7-5.7-4.1Z" opacity=".75"/><path fill="currentColor" d="M3.3 7A9.9 9.9 0 0 0 2 12c0 1.8.4 3.5 1.3 5l3.3-2.6a5.9 5.9 0 0 1 0-3.8Z" opacity=".55"/><path fill="currentColor" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.9 9.9 0 0 0 12 2 9.9 9.9 0 0 0 3.3 7l3.3 2.6C7.4 7.5 9.5 5.9 12 5.9Z" opacity=".9"/></svg>
+                </span>
+                Google · {r.when}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="rev__railHint" aria-hidden="true">← Yorumlar arasında yatay kaydırın →</p>
+  </div>
+</section>
+
+<style>
+  .rev {
+    background: var(--paper);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .rev__head {
+    display: grid;
+    gap: var(--gap-5);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .rev__head {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: var(--gap-7);
+    }
+  }
+
+  .rev__ell {
+    font-family: var(--font-mono);
+    color: var(--signal-ink);
+  }
+
+  /* --- Puan kutusu --- */
+  .rev__score {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.05rem 1.15rem;
+    background: var(--ice-2);
+    border: 1px solid var(--line-soft);
+    border-top: 3px solid var(--signal);
+    border-radius: var(--r-2);
+  }
+
+  .rev__scoreTop {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rev__num {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-size: 2.5rem;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  .rev__stars {
+    display: flex;
+    gap: 1px;
+    color: var(--signal);
+  }
+
+  .rev__count {
+    font-size: 0.855rem;
+    color: var(--ink-2);
+  }
+
+  .rev__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    font-size: 0.845rem;
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+
+  .rev__stamp {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* --- Yorum rayı --- */
+  .rev__rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(268px, 300px);
+    gap: 0.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 0.3rem 1.1rem;
+    margin-inline: calc(var(--pad-x) * -1);
+    padding-inline: var(--pad-x);
+    scrollbar-width: thin;
+  }
+
+  @media (min-width: 1000px) {
+    .rev__rail {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+
+  .rc {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.05rem;
+    background: var(--ice-2);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-3);
+    min-width: 0;
+  }
+
+  .rc__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .rc__stars {
+    display: flex;
+    gap: 1px;
+  }
+
+  .rc__stars .on {
+    color: var(--signal);
+  }
+
+  .rc__stars .off {
+    color: var(--line);
+  }
+
+  .rc__topic {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+  }
+
+  .rc__q {
+    margin: 0;
+    font-size: 0.895rem;
+    line-height: 1.6;
+    color: var(--ink);
+    quotes: '“' '”';
+  }
+
+  .rc__q::before { content: open-quote; color: var(--line); }
+  .rc__q::after { content: close-quote; color: var(--line); }
+
+  .rc__reply {
+    display: grid;
+    gap: 0.22rem;
+    padding: 0.6rem 0.7rem;
+    background: var(--paper);
+    border-left: 2px solid var(--cobalt);
+    border-radius: 0 var(--r-1) var(--r-1) 0;
+  }
+
+  .rc__replyK {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--cobalt-deep);
+  }
+
+  .rc__replyT {
+    font-size: 0.805rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .rc__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-top: 0.55rem;
+    margin-top: auto;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .rc__who {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .rc__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-family: var(--font-mono);
+    font-size: 0.635rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+  }
+
+  .rc__g {
+    display: inline-flex;
+    color: var(--cobalt);
+  }
+
+  .rev__railHint {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  @media (min-width: 1000px) {
+    .rev__railHint {
+      display: none;
+    }
+  }
+</style>

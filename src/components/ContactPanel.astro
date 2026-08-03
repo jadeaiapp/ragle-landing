@@ -1,0 +1,270 @@
+---
+import { contact, hours, google, identity, demo, appointment } from '../content/business'
+---
+
+<section class="section ct" id="iletisim">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">08</span>&nbsp;— İletişim</p>
+      <h2>Maltepe Bağlarbaşı’ndaki uygulama merkezi</h2>
+      <p>
+        Bu bölümdeki tüm bilgiler Ragle’ın Google İşletme Profili’nden alınmıştır. Diğer dizinlerde
+        görünen farklı telefon, adres veya saat bilgileri kullanılmamıştır.
+      </p>
+    </div>
+
+    <div class="ct__grid">
+      <!-- Adres & iletişim -->
+      <div class="card">
+        <h3 class="card__t">Adres ve iletişim</h3>
+        <dl class="kv">
+          <div>
+            <dt>İşletme adı</dt>
+            <dd>{identity.legalName.value}</dd>
+          </div>
+          <div>
+            <dt>Kategori</dt>
+            <dd>{identity.category.value}</dd>
+          </div>
+          <div>
+            <dt>Adres</dt>
+            <dd>
+              {contact.addressLine.value}<br />{contact.addressDistrict.value}
+              <span class="kv__mono">{contact.plusCode.value}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd><a href={contact.phoneHref.value}>{contact.phoneDisplay.value}</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd>
+              <a href={contact.instagram.value.url} target="_blank" rel="noopener noreferrer">
+                {contact.instagram.value.handle}
+                <span class="sr-only">(yeni sekmede açılır)</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="card__act">
+          <a class="btn" href={google.mapsUrl.value} target="_blank" rel="noopener noreferrer">
+            Google Haritalar’da aç
+            <span class="sr-only">(yeni sekmede açılır)</span>
+          </a>
+          <a class="btn btn--ghost" href={contact.phoneHref.value}>Ara</a>
+        </div>
+
+        <p class="card__note concept-note">
+          Google İşletme Profili’nde web sitesi alanı boş. Bu konsept sayfa, o boşluğu doldurmak
+          için hazırlanmış bir öneridir.
+        </p>
+      </div>
+
+      <!-- Saatler -->
+      <div class="card">
+        <h3 class="card__t">Çalışma saatleri</h3>
+        <table class="hrs">
+          <caption class="sr-only">Google İşletme Profili’nde yayınlanan haftalık çalışma saatleri</caption>
+          <tbody>
+            {
+              hours.rows.map((r) => (
+                <tr class={r.closed ? 'is-closed' : ''}>
+                  <th scope="row">{r.day}</th>
+                  <td>{r.closed ? 'Kapalı' : `${r.open}–${r.close}`}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="card__note concept-note">{appointment.note} Gitmeden önce uygun günü sormanız önerilir.</p>
+      </div>
+
+      <!-- Erişilebilirlik & veri künyesi -->
+      <div class="card">
+        <h3 class="card__t">Google’daki diğer bilgiler</h3>
+        <p class="card__sub">İşletme profilinde belirtilen erişilebilirlik özellikleri:</p>
+        <ul class="pills">
+          {google.accessibility.value.map((a) => <li>{a}</li>)}
+        </ul>
+
+        <div class="stampbox">
+          <p class="stampbox__k">Veri künyesi</p>
+          <p class="stampbox__v">{demo.dataStamp}</p>
+          <p class="stampbox__v">Puan: {google.ratingLabel.value} · {google.reviewCount.value} değerlendirme</p>
+          <a class="stampbox__link" href={google.reviewsUrl.value} target="_blank" rel="noopener noreferrer">
+            Google’daki kaydı görüntüle<span class="sr-only"> (yeni sekmede açılır)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct {
+    background: var(--paper);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .ct__grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 292px), 1fr));
+  }
+
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding: clamp(1.05rem, 0.8rem + 0.9vw, 1.5rem);
+    background: var(--ice-2);
+    border: 1px solid var(--line-soft);
+    border-top: 3px solid var(--ink);
+    border-radius: var(--r-3);
+    min-width: 0;
+  }
+
+  .card__t {
+    font-size: 1.06rem;
+    letter-spacing: -0.018em;
+  }
+
+  .card__sub {
+    font-size: 0.845rem;
+    color: var(--ink-2);
+  }
+
+  .card__note {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* --- Anahtar/değer --- */
+  .kv {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .kv > div {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .kv dt {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .kv dd {
+    margin: 0;
+    font-size: 0.895rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .kv dd a {
+    font-weight: 600;
+  }
+
+  .kv__mono {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    margin-top: 0.2rem;
+  }
+
+  .card__act {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 0.5rem;
+  }
+
+  /* --- Saat tablosu --- */
+  .hrs {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .hrs th,
+  .hrs td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-align: left;
+  }
+
+  .hrs th {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .hrs td {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    color: var(--ink);
+  }
+
+  .hrs .is-closed th,
+  .hrs .is-closed td {
+    color: var(--ink-3);
+  }
+
+  /* --- Pillere --- */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pills li {
+    padding: 0.28rem 0.6rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+  }
+
+  /* --- Künye --- */
+  .stampbox {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: auto;
+    padding: 0.75rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-left: 3px solid var(--signal);
+    border-radius: 0 var(--r-2) var(--r-2) 0;
+  }
+
+  .stampbox__k {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .stampbox__v {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+
+  .stampbox__link {
+    font-size: 0.815rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

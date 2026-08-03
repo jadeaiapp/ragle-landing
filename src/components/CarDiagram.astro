@@ -1,0 +1,114 @@
+---
+/**
+ * Özgün araç şeması — bölge seçimini görselleştirir.
+ * Erişilebilirlik ağacında yer almaz (aria-hidden): gerçek kontroller
+ * formdaki onay kutularıdır. Fare/dokunma ile bölgelere tıklanabilir.
+ */
+---
+
+<svg class="car" viewBox="0 0 660 268" aria-hidden="true" focusable="false">
+  <!-- teknik ızgara -->
+  <g class="car__grid">
+    {Array.from({ length: 17 }).map((_, i) => <line x1={i * 40} y1="8" x2={i * 40} y2="252" />)}
+    {Array.from({ length: 7 }).map((_, i) => <line x1="8" y1={8 + i * 40} x2="652" y2={8 + i * 40} />)}
+  </g>
+
+  <!-- tekerlekler (gövdenin arkasında) -->
+  <g class="car__wheels">
+    <circle cx="170" cy="196" r="40"></circle>
+    <circle cx="480" cy="196" r="40"></circle>
+    <circle class="car__rim" cx="170" cy="196" r="17"></circle>
+    <circle class="car__rim" cx="480" cy="196" r="17"></circle>
+  </g>
+
+  <!-- gövde silueti (jant davlumbazları oyuk) -->
+  <path
+    class="car__body"
+    d="M44 196 L44 152 C44 141 50 136 62 133 L138 127 L232 124 L276 62 C282 57 291 55 302 55
+       L430 55 C444 55 452 58 458 64 L512 122 L592 126 C610 128 618 136 618 150 L618 196
+       L520 196 A40 40 0 0 0 440 196 L210 196 A40 40 0 0 0 130 196 Z"
+  ></path>
+
+  <!-- seçilebilir bölgeler -->
+  <g class="car__zones">
+    <path data-zone="hood" d="M62 137 L138 129 L230 126 L232 151 L64 161 Z"></path>
+    <path data-zone="windshield" d="M234 123 L277 62 L312 59 L268 123 Z"></path>
+    <path data-zone="sideGlass" d="M273 123 L317 59 L424 56 L427 123 Z"></path>
+    <path data-zone="rearGlass" d="M432 123 L433 56 L456 58 L507 121 Z"></path>
+    <path data-zone="fender" d="M120 132 L212 127 L212 196 L210 196 A40 40 0 0 0 130 196 L120 196 Z"></path>
+    <path data-zone="headlight" d="M50 143 L96 136 L100 154 L52 161 Z"></path>
+    <path data-zone="taillight" d="M594 131 L615 137 L615 159 L592 154 Z"></path>
+    <path data-zone="mirror" d="M264 129 L288 122 L295 137 L269 144 Z"></path>
+    <rect data-zone="trim" x="340" y="80" width="58" height="24" rx="3"></rect>
+  </g>
+
+  <!-- zemin ve ölçü -->
+  <line class="car__ground" x1="14" y1="238" x2="646" y2="238"></line>
+  <g class="car__dim">
+    <line x1="14" y1="250" x2="646" y2="250"></line>
+    <line x1="14" y1="244" x2="14" y2="256"></line>
+    <line x1="646" y1="244" x2="646" y2="256"></line>
+  </g>
+</svg>
+
+<style>
+  .car {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .car__grid line {
+    stroke: var(--line-hair);
+    stroke-width: 1;
+  }
+
+  .car__body {
+    fill: var(--ice-2);
+    stroke: var(--ink-2);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  .car__wheels circle {
+    fill: var(--ink-2);
+  }
+
+  .car__rim {
+    fill: var(--ice);
+    stroke: var(--ink-2);
+    stroke-width: 2;
+  }
+
+  .car__zones > * {
+    fill: var(--paper);
+    stroke: var(--cobalt-line);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 3;
+    cursor: pointer;
+    transition:
+      fill var(--t-fast) var(--ease),
+      stroke var(--t-fast) var(--ease);
+  }
+
+  .car__zones > *:hover {
+    fill: var(--cobalt-ghost);
+    stroke: var(--cobalt);
+    stroke-dasharray: none;
+  }
+
+  .car__zones > .is-on {
+    fill: var(--cobalt);
+    stroke: var(--cobalt-deep);
+    stroke-dasharray: none;
+  }
+
+  .car__ground {
+    stroke: var(--ink-3);
+    stroke-width: 1.5;
+  }
+
+  .car__dim line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+</style>

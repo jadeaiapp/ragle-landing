@@ -1,0 +1,145 @@
+---
+import { faq } from '../content/business'
+---
+
+<section class="section faq" id="sss">
+  <div class="shell faq__in">
+    <div class="section-head faq__head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">07</span>&nbsp;— SSS</p>
+      <h2>Sık sorulan sorular</h2>
+      <p>
+        Fiyat, garanti süresi, yasal film tonu ve işlem süresi gibi konularda bu sayfada kesin
+        rakam verilmez. Bunlar aracınıza göre değişir ve doğrudan Ragle tarafından bildirilir.
+      </p>
+    </div>
+
+    <div class="faq__list">
+      {
+        faq.map((f, i) => (
+          <details class="qa" name="sss">
+            <summary>
+              <span class="qa__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="qa__q">{f.q}</span>
+              <span class="qa__ico" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+              </span>
+            </summary>
+            <div class="qa__a"><p>{f.a}</p></div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: linear-gradient(180deg, var(--ice), var(--ice-2));
+  }
+
+  .faq__in {
+    display: grid;
+    gap: var(--gap-5);
+    align-items: start;
+  }
+
+  @media (min-width: 940px) {
+    .faq__in {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: var(--gap-7);
+    }
+    .faq__head {
+      margin-bottom: 0;
+      position: sticky;
+      top: calc(var(--header-h, 64px) + 20px);
+    }
+  }
+
+  .faq__list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .qa {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .qa summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 60px;
+    padding: 0.85rem 0.2rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .qa summary:hover .qa__q {
+    color: var(--cobalt-deep);
+  }
+
+  .qa__n {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    flex: none;
+  }
+
+  .qa__q {
+    flex: 1;
+    font-size: 0.985rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .qa__ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink-2);
+    background: var(--paper);
+    transition: transform var(--t) var(--ease), background var(--t-fast) var(--ease);
+  }
+
+  .qa[open] .qa__ico {
+    transform: rotate(45deg);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .qa__a {
+    padding: 0 0.2rem 1.15rem 2.2rem;
+  }
+
+  .qa__a p {
+    font-size: 0.895rem;
+    line-height: 1.68;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  .qa[open] .qa__a {
+    animation: qaIn var(--t) var(--ease-out);
+  }
+
+  @keyframes qaIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qa[open] .qa__a { animation: none; }
+  }
+</style>

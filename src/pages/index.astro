@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro'
+import ConceptRibbon from '../components/ConceptRibbon.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import Hero from '../components/Hero.astro'
+import NeedPicker from '../components/NeedPicker.astro'
+import Applications from '../components/Applications.astro'
+import SqueegeeLab from '../components/SqueegeeLab.astro'
+import Reviews from '../components/Reviews.astro'
+import Process from '../components/Process.astro'
+import QuoteRequest from '../components/QuoteRequest.astro'
+import Faq from '../components/Faq.astro'
+import ContactPanel from '../components/ContactPanel.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import StickyCta from '../components/StickyCta.astro'
+---
+
+<Base>
+  <ConceptRibbon />
+  <SiteHeader />
+
+  <main id="icerik">
+    <Hero />
+    <NeedPicker />
+    <Applications />
+    <SqueegeeLab />
+    <Reviews />
+    <Process />
+    <QuoteRequest />
+    <Faq />
+    <ContactPanel />
+  </main>
+
+  <SiteFooter />
+  <StickyCta />
+</Base>
+
+<script>
+  // Giriş animasyonu — prefers-reduced-motion'da hiç çalışmaz
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const items = [...document.querySelectorAll<HTMLElement>('.reveal')]
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-in'))
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.classList.add('is-in')
+          io.unobserve(e.target)
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+    )
+    items.forEach((el) => io.observe(el))
+  }
+</script>

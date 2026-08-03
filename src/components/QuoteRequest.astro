@@ -1,0 +1,769 @@
+---
+import {
+  applications,
+  areaOptions,
+  vehicleBrands,
+  modelYears,
+  contact,
+  demo,
+  hours,
+  whatsappTemplate,
+} from '../content/business'
+import CarDiagram from './CarDiagram.astro'
+
+const openDays = hours.rows.filter((r) => !r.closed).map((r) => r.day)
+---
+
+<section class="section quote" id="fiyat-talebi">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">05</span>&nbsp;— Fiyat talebi</p>
+      <h2>Aracınıza özel fiyat ve süre talebi</h2>
+      <p>
+        Aşağıdaki bilgileri doldurun; WhatsApp’ta düzenli bir talep mesajı hazır olarak açılsın.
+        Fiyat ve süreyi Ragle bildirir.
+      </p>
+    </div>
+
+    <div class="quote__wrap">
+      <form class="quote__form panel" id="fiyat-formu" novalidate data-quote-form>
+        <!-- Araç -->
+        <fieldset class="fs">
+          <legend class="fs__lg"><span class="fs__n">A</span> Araç bilgileri</legend>
+
+          <div class="grid">
+            <div class="field">
+              <label for="f-marka">Araç markası <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="f-marka"
+                name="marka"
+                type="text"
+                list="marka-list"
+                autocomplete="off"
+                required
+                aria-describedby="e-marka"
+                placeholder="Örn. Volkswagen"
+              />
+              <datalist id="marka-list">{vehicleBrands.map((b) => <option value={b}></option>)}</datalist>
+              <p class="err" id="e-marka" data-err="marka"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-model">Araç modeli <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="f-model"
+                name="model"
+                type="text"
+                required
+                autocomplete="off"
+                aria-describedby="e-model"
+                placeholder="Örn. Polo"
+              />
+              <p class="err" id="e-model" data-err="model"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-yil">Model yılı <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-yil" name="yil" required aria-describedby="e-yil">
+                <option value="">Seçin</option>
+                {modelYears.map((y) => <option value={y}>{y}</option>)}
+              </select>
+              <p class="err" id="e-yil" data-err="yil"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-renk">Araç rengi <span class="opt">(isteğe bağlı)</span></label>
+              <input id="f-renk" name="renk" type="text" autocomplete="off" placeholder="Örn. Gri" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Uygulama -->
+        <fieldset class="fs">
+          <legend class="fs__lg"><span class="fs__n">B</span> Uygulama</legend>
+
+          <div class="field">
+            <label for="f-hizmet">İstenen hizmet <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-hizmet" name="hizmet" required aria-describedby="e-hizmet">
+              <option value="">Seçin</option>
+              {applications.map((a) => <option value={a.formValue}>{a.title}</option>)}
+              <option value="Hangi uygulamanın uygun olduğundan emin değilim">
+                Hangisi uygun, emin değilim
+              </option>
+            </select>
+            <p class="err" id="e-hizmet" data-err="hizmet"></p>
+          </div>
+
+          <div class="field">
+            <fieldset class="areas">
+              <legend>
+                Uygulanacak bölge <span class="req" aria-hidden="true">*</span>
+                <span class="areas__hint">Birden fazla seçebilirsiniz</span>
+              </legend>
+
+              <div class="areas__diagram" data-car-wrap>
+                <CarDiagram />
+                <p class="areas__diagramCap">Şema üzerinden de seçebilirsiniz</p>
+              </div>
+
+              <div class="areas__chips" data-area-chips>
+                {
+                  areaOptions.map((a) => (
+                    <label class="chip">
+                      <input type="checkbox" name="bolge" value={a.id} data-zone={a.zone} />
+                      <span>{a.label}</span>
+                    </label>
+                  ))
+                }
+                <label class="chip chip--wide">
+                  <input type="checkbox" name="bolge" value="emin-degilim" />
+                  <span>Emin değilim — birlikte belirleyelim</span>
+                </label>
+              </div>
+              <p class="err" id="e-bolge" data-err="bolge"></p>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <!-- İletişim -->
+        <fieldset class="fs">
+          <legend class="fs__lg"><span class="fs__n">C</span> Size dönüş</legend>
+
+          <div class="grid">
+            <div class="field">
+              <label for="f-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="f-telefon"
+                name="telefon"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                aria-describedby="e-telefon h-telefon"
+                placeholder="05XX XXX XX XX"
+              />
+              <p class="hint" id="h-telefon">Ragle size bu numaradan dönüş yapabilsin diye.</p>
+              <p class="err" id="e-telefon" data-err="telefon"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-gun">Tercih edilen gün <span class="opt">(isteğe bağlı)</span></label>
+              <select id="f-gun" name="gun">
+                <option value="">Fark etmez</option>
+                {openDays.map((d) => <option value={d}>{d}</option>)}
+              </select>
+              <p class="hint">Pazar günü Google’a göre kapalı.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-not">Ek not <span class="opt">(isteğe bağlı)</span></label>
+            <textarea
+              id="f-not"
+              name="not"
+              rows="3"
+              maxlength="400"
+              placeholder="Örn. Aracı sabah bırakabilirim, mevcut film sökülecek."
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <div class="quote__send">
+          <button class="btn btn--lg btn--block" type="submit" data-quote-submit>
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.33A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.03.79.81-2.95-.2-.31A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42s-.55-1.33-.76-1.82c-.2-.47-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.75 2.75 0 0 0-.86 2.05c0 1.2.88 2.37 1 2.53.13.16 1.73 2.63 4.19 3.69 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"
+              ></path>
+            </svg>
+            WhatsApp’tan fiyat talebi gönder
+          </button>
+
+          <div class="quote__alt">
+            <a class="btn btn--ghost" href={contact.phoneHref.value}>
+              {contact.phoneDisplay.value} — Ara
+            </a>
+            <button class="btn btn--ghost" type="button" data-quote-copy>Mesajı kopyala</button>
+          </div>
+
+          <p class="quote__note concept-note">{demo.formNotice}</p>
+          <p class="quote__note concept-note">
+            WhatsApp numarası, Google İşletme Profili’nde yayınlanan cep numarasıdır. Google
+            profilinde ayrı bir WhatsApp kanalı belirtilmediği için telefonla arama seçeneği de
+            eşit görünürlükte sunulur.
+          </p>
+          <p class="sr-only" role="status" aria-live="polite" data-quote-live></p>
+        </div>
+      </form>
+
+      <!-- Mesaj önizleme -->
+      <aside class="quote__side">
+        <div class="prev panel">
+          <div class="prev__head">
+            <span class="tag tag--cobalt">Gönderilecek mesaj</span>
+            <p>Formu doldurdukça mesaj burada oluşur — gönderilmeden önce görürsünüz.</p>
+          </div>
+          <pre class="prev__body" data-quote-preview>{whatsappTemplate}</pre>
+          <ul class="prev__facts">
+            <li><span>Alıcı</span><strong>{contact.phoneDisplay.value}</strong></li>
+            <li><span>Kanal</span><strong>WhatsApp (wa.me)</strong></li>
+            <li><span>Sunucu</span><strong>Yok — veri gönderilmez</strong></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script
+  is:inline
+  type="application/json"
+  id="quote-config"
+  set:html={JSON.stringify({
+    template: whatsappTemplate,
+    phone: contact.whatsappNumber.value,
+    areas: Object.fromEntries(areaOptions.map((a) => [a.id, a.label])),
+    unsureLabel: 'Emin değilim — birlikte belirlenecek',
+  })}
+/>
+
+<script>
+  interface QuoteConfig {
+    template: string
+    phone: string
+    areas: Record<string, string>
+    unsureLabel: string
+  }
+
+  const cfgRaw = document.getElementById('quote-config')?.textContent
+  const cfg: QuoteConfig | null = cfgRaw ? JSON.parse(cfgRaw) : null
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]')
+  const preview = document.querySelector<HTMLElement>('[data-quote-preview]')
+  const live = document.querySelector<HTMLElement>('[data-quote-live]')
+
+  if (cfg && form) {
+    const $ = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)
+
+    const errText: Record<string, string> = {
+      marka: 'Araç markasını yazın (örn. Volkswagen).',
+      model: 'Araç modelini yazın (örn. Polo).',
+      yil: 'Model yılını listeden seçin.',
+      hizmet: 'Hangi uygulamayı istediğinizi seçin.',
+      bolge: 'En az bir uygulama bölgesi seçin. Emin değilseniz son seçeneği işaretleyin.',
+      telefon: 'Geçerli bir cep telefonu yazın (örn. 0546 458 15 10).',
+    }
+
+    const digits = (s: string) => s.replace(/\D/g, '')
+
+    const phoneOk = (v: string) => {
+      let d = digits(v)
+      if (d.startsWith('90')) d = d.slice(2)
+      if (d.startsWith('0')) d = d.slice(1)
+      return d.length === 10 && d.startsWith('5')
+    }
+
+    const selectedAreas = () =>
+      [...form.querySelectorAll<HTMLInputElement>('input[name="bolge"]:checked')].map((i) => i.value)
+
+    const areaText = () => {
+      const ids = selectedAreas()
+      if (!ids.length) return '—'
+      return ids.map((id) => (id === 'emin-degilim' ? cfg.unsureLabel : (cfg.areas[id] ?? id))).join(', ')
+    }
+
+    const val = (sel: string) => ($<HTMLInputElement>(sel)?.value ?? '').trim()
+
+    const buildMessage = () => {
+      const noteParts = [
+        val('#f-renk') ? `Araç rengi: ${val('#f-renk')}.` : '',
+        val('#f-gun') ? `Tercih edilen gün: ${val('#f-gun')}.` : '',
+        val('#f-not'),
+      ].filter(Boolean)
+
+      let msg = cfg.template
+        .replace('{yil}', val('#f-yil') || '—')
+        .replace('{marka}', val('#f-marka') || '—')
+        .replace('{model}', val('#f-model') || '—')
+        .replace('{hizmet}', val('#f-hizmet') || '—')
+        .replace('{bolge}', areaText())
+        .replace('{telefon}', val('#f-telefon') || '—')
+        .replace('{not}', noteParts.join(' '))
+
+      if (!noteParts.length) msg = msg.replace(/\s*Not:\s*$/, '')
+      return msg.trim()
+    }
+
+    const renderPreview = () => {
+      if (preview) preview.textContent = buildMessage()
+    }
+
+    // --- Şema ↔ onay kutusu senkronu ---
+    // Yalnızca SVG içindeki bölgeler; onay kutularında da data-zone var.
+    const zones = [...document.querySelectorAll<SVGElement>('svg.car [data-zone]')]
+    const boxFor = (zone: string) =>
+      form.querySelector<HTMLInputElement>(`input[name="bolge"][data-zone="${zone}"]`)
+
+    const syncZones = () => {
+      zones.forEach((z) => {
+        const box = boxFor(z.dataset.zone ?? '')
+        z.classList.toggle('is-on', Boolean(box?.checked))
+      })
+    }
+
+    zones.forEach((z) => {
+      z.addEventListener('click', () => {
+        const box = boxFor(z.dataset.zone ?? '')
+        if (!box) return
+        box.checked = !box.checked
+        box.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+    })
+
+    // --- Hata yönetimi ---
+    const showErr = (key: string, msg: string | null) => {
+      const node = form.querySelector<HTMLElement>(`[data-err="${key}"]`)
+      const input = form.querySelector<HTMLElement>(`#f-${key}`) ?? form.querySelector<HTMLElement>(`input[name="${key}"]`)
+      if (node) node.textContent = msg ?? ''
+      if (input) {
+        if (msg) input.setAttribute('aria-invalid', 'true')
+        else input.removeAttribute('aria-invalid')
+      }
+      form.querySelector<HTMLElement>(`[data-err="${key}"]`)?.classList.toggle('is-on', Boolean(msg))
+    }
+
+    const validate = (): string[] => {
+      const bad: string[] = []
+      if (!val('#f-marka')) bad.push('marka')
+      if (!val('#f-model')) bad.push('model')
+      if (!val('#f-yil')) bad.push('yil')
+      if (!val('#f-hizmet')) bad.push('hizmet')
+      if (!selectedAreas().length) bad.push('bolge')
+      if (!phoneOk(val('#f-telefon'))) bad.push('telefon')
+
+      for (const k of Object.keys(errText)) showErr(k, bad.includes(k) ? errText[k]! : null)
+      return bad
+    }
+
+    form.addEventListener('input', renderPreview)
+    form.addEventListener('change', () => {
+      syncZones()
+      renderPreview()
+    })
+
+    // Alan düzeltilince hatayı temizle
+    form.addEventListener('blur', (e) => {
+      const t = e.target as HTMLElement
+      const id = t.id?.replace('f-', '')
+      if (id && errText[id]) {
+        const ok = id === 'telefon' ? phoneOk(val('#f-telefon')) : Boolean(val(`#${t.id}`))
+        if (ok) showErr(id, null)
+      }
+    }, true)
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const bad = validate()
+      if (bad.length) {
+        if (live) live.textContent = `${bad.length} alan eksik veya hatalı. Lütfen kontrol edin.`
+        const first =
+          form.querySelector<HTMLElement>(`#f-${bad[0]}`) ??
+          form.querySelector<HTMLElement>('input[name="bolge"]')
+        first?.focus()
+        first?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        return
+      }
+      const url = `https://wa.me/${cfg.phone}?text=${encodeURIComponent(buildMessage())}`
+      if (live) live.textContent = 'WhatsApp mesajı hazırlandı ve yeni sekmede açılıyor.'
+      window.open(url, '_blank', 'noopener,noreferrer')
+    })
+
+    document.querySelector('[data-quote-copy]')?.addEventListener('click', async () => {
+      const btn = document.querySelector<HTMLButtonElement>('[data-quote-copy]')
+      try {
+        await navigator.clipboard.writeText(buildMessage())
+        if (btn) btn.textContent = 'Kopyalandı ✓'
+        if (live) live.textContent = 'Mesaj panoya kopyalandı.'
+      } catch {
+        if (btn) btn.textContent = 'Kopyalanamadı'
+      }
+      window.setTimeout(() => btn && (btn.textContent = 'Mesajı kopyala'), 2400)
+    })
+
+    syncZones()
+    renderPreview()
+  }
+</script>
+
+<style>
+  .quote {
+    background: linear-gradient(180deg, var(--ice-2), var(--ice));
+  }
+
+  .quote__wrap {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1000px) {
+    .quote__wrap {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+    .quote__side {
+      position: sticky;
+      top: calc(var(--header-h, 64px) + 18px);
+    }
+  }
+
+  .quote__form {
+    display: grid;
+    gap: 1.35rem;
+    padding: clamp(1.05rem, 0.7rem + 1.4vw, 1.8rem);
+  }
+
+  /* --- Alan grupları --- */
+  .fs {
+    border: 0;
+    border-top: 1px solid var(--line-soft);
+    padding: 1rem 0 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .fs:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .fs__lg {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .fs__n {
+    display: grid;
+    place-items: center;
+    inline-size: 22px;
+    block-size: 22px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--r-1);
+    font-size: 0.66rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 620px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: grid;
+    gap: 0.32rem;
+    min-width: 0;
+  }
+
+  .field > label,
+  .areas legend {
+    font-size: 0.855rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .req {
+    color: var(--signal-ink);
+  }
+
+  .opt {
+    font-weight: 400;
+    color: var(--ink-3);
+    font-size: 0.79rem;
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  select,
+  textarea {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 0.62rem 0.8rem;
+    background: var(--ice-2);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-2);
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+
+  textarea {
+    min-block-size: 92px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+      linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-inline-end: 2.3rem;
+  }
+
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--ink-3);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    background: var(--paper);
+    border-color: var(--cobalt);
+    outline: 3px solid var(--cobalt-ghost);
+    outline-offset: 0;
+  }
+
+  input[aria-invalid='true'],
+  select[aria-invalid='true'] {
+    border-color: var(--signal-ink);
+    background: var(--signal-ghost);
+  }
+
+  ::placeholder {
+    color: #93a4b5;
+  }
+
+  .hint {
+    font-size: 0.775rem;
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+
+  .err {
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--signal-ink);
+    display: none;
+    gap: 0.3rem;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .err.is-on {
+    display: flex;
+  }
+
+  .err.is-on::before {
+    content: '!';
+    display: grid;
+    place-items: center;
+    inline-size: 15px;
+    block-size: 15px;
+    margin-top: 2px;
+    flex: none;
+    background: var(--signal-ink);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  /* --- Bölge seçimi --- */
+  .areas {
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-2);
+    padding: 0.85rem;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    background: var(--ice-2);
+    min-width: 0;
+  }
+
+  .areas legend {
+    padding-inline: 0.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .areas__hint {
+    font-weight: 400;
+    font-size: 0.755rem;
+    color: var(--ink-3);
+  }
+
+  .areas__diagram {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-2);
+    padding: 0.5rem 0.6rem 0.3rem;
+  }
+
+  .areas__diagramCap {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: center;
+    padding-bottom: 0.25rem;
+  }
+
+  .areas__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-pill);
+    font-size: 0.845rem;
+    cursor: pointer;
+    transition: all var(--t-fast) var(--ease);
+  }
+
+  .chip span:hover {
+    border-color: var(--ink-3);
+  }
+
+  .chip input:checked + span {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .chip--wide span {
+    border-style: dashed;
+  }
+
+  /* --- Gönderim --- */
+  .quote__send {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .quote__alt {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .quote__note {
+    margin: 0;
+  }
+
+  /* --- Önizleme --- */
+  .prev {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.05rem;
+    background: var(--slab);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .prev__head {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+  }
+
+  .prev__head p {
+    font-size: 0.815rem;
+    color: var(--ink-on-dark-2);
+    line-height: 1.5;
+  }
+
+  .prev__body {
+    margin: 0;
+    padding: 0.85rem 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 2px solid var(--signal);
+    border-radius: var(--r-2);
+    font-family: var(--font-body);
+    font-size: 0.845rem;
+    line-height: 1.65;
+    color: #e2ebf3;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prev__facts {
+    display: grid;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-2);
+    overflow: hidden;
+  }
+
+  .prev__facts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--slab);
+    font-size: 0.775rem;
+  }
+
+  .prev__facts span {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7f97ac;
+  }
+
+  .prev__facts strong {
+    color: var(--ink-on-dark);
+    font-weight: 600;
+    text-align: right;
+  }
+</style>

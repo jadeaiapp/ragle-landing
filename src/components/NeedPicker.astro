@@ -1,0 +1,331 @@
+---
+import { needs, applications } from '../content/business'
+
+const appMap = Object.fromEntries(applications.map((a) => [a.id, a]))
+---
+
+<section class="section section--tight need" id="ihtiyac">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--index"><span class="eyebrow__num">01</span>&nbsp;— Başlangıç</p>
+      <h2>Aracınız için ne istiyorsunuz?</h2>
+      <p>
+        Bir ihtiyaç seçin; Ragle’ın Google’da doğrulanmış uygulamaları arasından size uygun olanı
+        önerelim ve fiyat talebi formuna aktaralım.
+      </p>
+    </div>
+
+    <fieldset class="need__set">
+      <legend class="sr-only">İhtiyacınızı seçin</legend>
+      <div class="need__opts">
+        {
+          needs.map((n, i) => (
+            <label class="need__opt" data-need-opt={n.id}>
+              <input type="radio" name="ihtiyac" value={n.id} data-need-input />
+              <span class="need__box">
+                <span class="need__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="need__label">{n.label}</span>
+                <span class="need__hint">{n.hint}</span>
+                <span class="need__tick" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13"><path d="m3 8.4 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="need__out" data-need-out hidden>
+      <div class="need__rec panel">
+        <div class="need__recHead">
+          <span class="tag tag--cobalt">Önerilen uygulama</span>
+          <h3 data-rec-title></h3>
+          <p data-rec-why></p>
+        </div>
+        <div class="need__recBody">
+          <p class="need__recArea"><span class="need__recK">Bölge</span><span data-rec-area></span></p>
+          <div class="need__recAct">
+            <button class="btn" type="button" data-rec-push>Bu uygulamayı forma aktar</button>
+            <a class="btn btn--ghost" href="#uygulamalar" data-rec-see>Tüm uygulamalar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" id="form-duyuru" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script
+  is:inline
+  type="application/json"
+  id="need-data"
+  set:html={JSON.stringify({
+    needs: needs.map((n) => ({ id: n.id, recommends: n.recommends, why: n.why })),
+    apps: Object.fromEntries(
+      Object.entries(appMap).map(([k, a]) => [
+        k,
+        { title: a.title, area: a.area, formValue: a.formValue, suggestedAreas: a.suggestedAreas },
+      ]),
+    ),
+  })}
+/>
+
+<script>
+  import { pushToForm, highlightApplication } from '../scripts/form-bridge'
+
+  interface NeedData {
+    needs: { id: string; recommends: string | null; why: string }[]
+    apps: Record<string, { title: string; area: string; formValue: string; suggestedAreas: string[] }>
+  }
+
+  const raw = document.getElementById('need-data')?.textContent
+  const data: NeedData | null = raw ? JSON.parse(raw) : null
+
+  const out = document.querySelector<HTMLElement>('[data-need-out]')
+  const titleEl = document.querySelector<HTMLElement>('[data-rec-title]')
+  const whyEl = document.querySelector<HTMLElement>('[data-rec-why]')
+  const areaEl = document.querySelector<HTMLElement>('[data-rec-area]')
+  const pushBtn = document.querySelector<HTMLButtonElement>('[data-rec-push]')
+
+  let current: { service: string; areas?: string[] } | null = null
+
+  if (data && out) {
+    document.querySelectorAll<HTMLInputElement>('[data-need-input]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const need = data.needs.find((n) => n.id === input.value)
+        if (!need) return
+
+        const app = need.recommends ? data.apps[need.recommends] : undefined
+
+        if (app) {
+          current = { service: app.formValue, areas: app.suggestedAreas }
+          if (titleEl) titleEl.textContent = app.title
+          if (areaEl) areaEl.textContent = app.area
+          if (pushBtn) pushBtn.textContent = 'Bu uygulamayı forma aktar'
+          highlightApplication(need.recommends!)
+        } else {
+          current = { service: '' }
+          if (titleEl) titleEl.textContent = 'Birlikte belirleyelim'
+          if (areaEl) areaEl.textContent = 'Aracınıza göre netleşir'
+          if (pushBtn) pushBtn.textContent = 'Bilgilerimi forma gireyim'
+          highlightApplication('')
+        }
+
+        if (whyEl) whyEl.textContent = need.why
+        out.hidden = false
+        out.classList.remove('is-live')
+        void out.offsetWidth
+        out.classList.add('is-live')
+      })
+    })
+  }
+
+  pushBtn?.addEventListener('click', () => {
+    if (!current) return
+    pushToForm({
+      service: current.service || undefined,
+      areas: current.areas,
+      message: current.service
+        ? `${current.service} fiyat talebi formuna aktarıldı.`
+        : 'Fiyat talebi formuna geçildi.',
+    })
+  })
+</script>
+
+<style>
+  .need {
+    background: var(--paper);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .need__set {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .need__opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr));
+    gap: 0.7rem;
+  }
+
+  .need__opt {
+    display: block;
+    cursor: pointer;
+    min-width: 0;
+  }
+
+  .need__opt input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .need__box {
+    display: grid;
+    gap: 0.28rem;
+    position: relative;
+    block-size: 100%;
+    min-block-size: 108px;
+    padding: 0.95rem 2.4rem 0.95rem 1rem;
+    background: var(--ice-2);
+    border: 1.5px solid var(--line-soft);
+    border-radius: var(--r-2);
+    transition:
+      border-color var(--t-fast) var(--ease),
+      background var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
+  }
+
+  .need__opt:hover .need__box {
+    border-color: var(--line);
+    background: var(--paper);
+    transform: translateY(-2px);
+  }
+
+  .need__opt input:focus-visible + .need__box {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .need__opt input:checked + .need__box {
+    background: var(--cobalt-ghost);
+    border-color: var(--cobalt);
+  }
+
+  .need__num {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+
+  .need__opt input:checked + .need__box .need__num {
+    color: var(--cobalt-deep);
+  }
+
+  .need__label {
+    font-size: 0.965rem;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.008em;
+  }
+
+  .need__hint {
+    font-size: 0.79rem;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+
+  .need__tick {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+    inline-size: 22px;
+    block-size: 22px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    color: transparent;
+    background: var(--paper);
+    transition: all var(--t-fast) var(--ease);
+  }
+
+  .need__opt input:checked + .need__box .need__tick {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #fff;
+  }
+
+  /* --- Öneri --- */
+  .need__out {
+    margin-top: 1.1rem;
+  }
+
+  .need__out[hidden] {
+    display: none;
+  }
+
+  .need__rec {
+    display: grid;
+    gap: var(--gap-4);
+    padding: clamp(1.1rem, 0.7rem + 1.4vw, 1.7rem);
+    border-color: var(--cobalt-line);
+    border-left: 3px solid var(--cobalt);
+    background: linear-gradient(180deg, var(--cobalt-ghost), var(--paper) 70%);
+  }
+
+  @media (min-width: 820px) {
+    .need__rec {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--gap-6);
+    }
+  }
+
+  .need__recHead {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+
+  .need__recHead h3 {
+    font-size: var(--fs-h3);
+  }
+
+  .need__recHead p {
+    color: var(--ink-2);
+    font-size: 0.925rem;
+  }
+
+  .need__recBody {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .need__recArea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: 0.885rem;
+    color: var(--ink-2);
+  }
+
+  .need__recK {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .need__recAct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .need__recAct .btn {
+    flex: 1 1 190px;
+  }
+
+  .is-live {
+    animation: recIn var(--t) var(--ease-out);
+  }
+
+  @keyframes recIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-live { animation: none; }
+  }
+</style>

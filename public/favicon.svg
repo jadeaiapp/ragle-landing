@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Ragle konsept">
+  <rect width="32" height="32" rx="7" fill="#08141F"/>
+  <circle cx="23.2" cy="8.8" r="2.05" fill="#3A5BF5" opacity=".85"/>
+  <circle cx="26.1" cy="14.4" r="1.25" fill="#3A5BF5" opacity=".6"/>
+  <circle cx="20.4" cy="13.2" r="1" fill="#3A5BF5" opacity=".45"/>
+  <path d="M5.6 26.4 L20.6 4.6" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M8.9 28 L23.9 6.2" stroke="#E23A11" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

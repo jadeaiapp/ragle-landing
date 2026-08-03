@@ -1,0 +1,121 @@
+---
+import { contact } from '../content/business'
+---
+
+<div class="sticky" data-sticky hidden>
+  <a class="sticky__btn sticky__btn--main" href="#fiyat-talebi">Aracıma Özel Fiyat Al</a>
+  <a class="sticky__btn sticky__btn--tel" href={contact.phoneHref.value} aria-label={`Ara: ${contact.phoneDisplay.value}`}>
+    <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true" focusable="false">
+      <path
+        d="M4.2 2.6h3l1.2 3-1.7 1.3a10.5 10.5 0 0 0 4.4 4.4l1.3-1.7 3 1.2v3c0 .7-.6 1.3-1.3 1.2A13.6 13.6 0 0 1 3 4.1c-.1-.8.5-1.5 1.2-1.5Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"></path>
+    </svg>
+    <span>Ara</span>
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky]')
+  const hero = document.getElementById('ust')
+  const form = document.getElementById('fiyat-talebi')
+
+  if (bar && hero) {
+    const mq = window.matchMedia('(max-width: 819px)')
+    let pastHero = false
+    let inForm = false
+
+    const apply = () => {
+      const show = mq.matches && pastHero && !inForm
+      bar.hidden = !show
+      document.documentElement.style.setProperty(
+        '--sticky-h',
+        show ? `${bar.offsetHeight}px` : '0px',
+      )
+    }
+
+    new IntersectionObserver(
+      ([e]) => {
+        pastHero = !e!.isIntersecting
+        apply()
+      },
+      { rootMargin: '-40% 0px 0px 0px' },
+    ).observe(hero)
+
+    // Form ekrandayken sabit çubuk gizlensin — içeriği kapatmasın
+    if (form) {
+      new IntersectionObserver(
+        ([e]) => {
+          inForm = e!.isIntersecting
+          apply()
+        },
+        { threshold: 0.12 },
+      ).observe(form)
+    }
+
+    mq.addEventListener('change', apply)
+    window.addEventListener('resize', apply, { passive: true })
+    apply()
+  }
+</script>
+
+<style>
+  .sticky {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 55;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.55rem var(--pad-x) calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px -18px rgba(8, 20, 31, 0.5);
+  }
+
+  .sticky[hidden] {
+    display: none;
+  }
+
+  .sticky__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 50px;
+    border-radius: var(--r-2);
+    font-size: 0.945rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+  }
+
+  .sticky__btn--main {
+    flex: 1 1 auto;
+    background: var(--cobalt);
+    color: #fff;
+  }
+
+  .sticky__btn--main:active {
+    background: var(--cobalt-deep);
+    color: #fff;
+  }
+
+  .sticky__btn--tel {
+    flex: 0 0 auto;
+    padding-inline: 1rem;
+    background: var(--paper);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  @media (min-width: 820px) {
+    .sticky {
+      display: none;
+    }
+  }
+</style>
